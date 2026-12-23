@@ -89,7 +89,7 @@ The interface includes:
 
 ### 2. HMI Visualization
 
-![Traffic Light HMI]([images/traffic-light-hmi.png](https://github.com/barathvaj-kv/Traffic-Light-Control/blob/377d3f7796f27b56b464e736076f3b534d569d37/Visualization/Traffic%20signal%20visualization.png))
+![Traffic Light HMI](https://github.com/barathvaj-kv/Traffic-Light-Control/blob/a0c8861cacd4d4a84db2bc3d04a015a110869e56/Visualization/Traffic%20signal%20visualization.png)
 
 ## Learning Outcomes
 
