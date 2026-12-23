@@ -1,172 +1,115 @@
-# 🚦 4-Way Traffic Signal Control System using CODESYS
+# 4-Way Traffic Light Control System Using PLC
 
 ## Project Overview
 
-This project implements an automated four-way traffic signal control system using **CODESYS V3.5** and **Ladder Diagram (LD) programming**.
+This project involves the design and development of a **Four-Way Traffic Light Control System** using PLC programming in CODESYS V3.5.
 
-The system simulates a four-way road intersection where traffic signals operate sequentially across four directions (A, B, C and D).
+The system controls traffic signals at a four-way intersection using sequential timing logic implemented entirely in Ladder Diagram (LD). Each direction follows a coordinated traffic light sequence to manage vehicle movement.
 
-The control system uses cascaded ON-delay (TON) timers to manage signal transitions, ensuring an organized traffic sequence. It also incorporates start, stop and reset controls, along with interlocking logic to prevent conflicting traffic movements.
-
-A graphical four-way junction visualization is developed in CODESYS to demonstrate the operation of the traffic signals in a simulated environment.
+The project also includes a graphical visualization interface that allows users to monitor the traffic signals and operate the system through Start, Stop, and Reset controls.
 
 ## Project Objectives
 
 - Develop a four-way traffic signal control system using PLC programming.
-- Implement automatic sequential traffic signal operation.
-- Use TON timers to control signal durations.
-- Implement start, stop and reset functionality.
-- Establish interlocking logic between traffic directions.
-- Design a graphical four-way junction visualization.
-- Simulate and test the complete control sequence using CODESYS.
+- Implement sequential control using Ladder Diagram logic.
+- Configure timer-based operations for automatic signal transitions.
+- Coordinate traffic signals across four directions.
+- Develop a graphical HMI visualization for monitoring and control.
+- Simulate and verify the programmed traffic signal sequence.
 
-## Software and Technologies
+## Software and Technologies Used
 
-| Component | Description |
+| Component | Technology |
 |---|---|
-| PLC Software | CODESYS V3.5 |
+| PLC Programming Software | CODESYS V3.5 |
 | Programming Language | Ladder Diagram (LD) |
-| Timer Function | TON (ON-Delay Timer) |
-| Control Method | Sequential Control |
+| PLC Runtime | CODESYS Control Win V3 |
+| Timer Function | TON (On-Delay Timer) |
 | Visualization | CODESYS Visualization |
-| Testing | CODESYS Simulation |
+| Simulation | CODESYS Runtime Simulation |
 
-## System Architecture
+## System Description
 
-The system consists of two main components:
+The system consists of four traffic signal directions:
 
-**1. PLC Control Logic**
+- Signal A
+- Signal B
+- Signal C
+- Signal D
 
-The PLC program is developed using Ladder Diagram programming and consists of 29 networks (rungs).
+Each direction contains three signal indicators:
 
-The control logic includes:
-- Start/Stop holding circuit.
-- Reset control.
-- 12 cascaded TON timer stages.
-- Sequential traffic signal control.
-- Green, yellow and red output logic.
-- Additional red-light control logic.
+- Green
+- Yellow
+- Red
 
-**2. Graphical Visualization**
+The PLC controls the transition between traffic signals using sequential timer-based logic.
 
-A four-way road intersection is created using CODESYS Visualization.
+The system includes:
 
-The visualization includes:
-- Four traffic signal units.
-- Red, yellow and green indicators.
-- Start button.
-- Stop button.
-- Reset button.
-
-## Traffic Signal Operation
-
-The system controls four traffic directions in a sequential manner.
-
-Each direction follows three signal phases:
-
-| Signal | Duration |
-|---|---:|
-| Green | 10 seconds |
-| Yellow | 3 seconds |
-| Red clearance | 1 second |
-
-### Sequence of Operation
-
-| Step | Direction A | Direction B | Direction C | Direction D |
-|---|---|---|---|---|
-| 1 | Green | Red | Red | Red |
-| 2 | Yellow | Red | Red | Red |
-| 3 | Red | Red | Red | Red |
-| 4 | Red | Green | Red | Red |
-| 5 | Red | Yellow | Red | Red |
-| 6 | Red | Red | Red | Red |
-| 7 | Red | Red | Green | Red |
-| 8 | Red | Red | Yellow | Red |
-| 9 | Red | Red | Red | Red |
-| 10 | Red | Red | Red | Green |
-| 11 | Red | Red | Red | Yellow |
-| 12 | Red | Red | Red | Red |
-
-After completing the sequence, the system automatically returns to Direction A and repeats the cycle.
+1. **Start:** Initiates the automatic traffic light sequence.
+2. **Stop:** Stops the operating sequence.
+3. **Reset:** Resets the control sequence.
+4. **Timer-Based Control:** Uses TON timer blocks to manage signal transition intervals.
+5. **Signal Interlocking:** Uses ladder logic conditions to coordinate signal states.
+6. **HMI Visualization:** Displays the traffic signal conditions through a graphical intersection layout.
 
 ## Ladder Logic Implementation
 
-The PLC program consists of 29 networks divided into the following functional sections:
+The entire control program is developed using Ladder Diagram programming.
 
-### 1. Start and Stop Control
-Implements the system start/stop holding circuit to control the operation of the traffic signal sequence.
+The main programming elements include:
 
-### 2. Timer-Based Sequential Control
-Uses 12 TON timers connected in a cascaded sequence.
+- Normally Open (NO) contacts.
+- Normally Closed (NC) contacts.
+- Output coils.
+- TON timer function blocks.
+- Internal memory variables.
+- Sequential control logic.
+- Start/Stop/Reset control logic.
 
-The timers generate the internal sequence signals (o1 to o12), which control the transition between traffic signal phases.
+## HMI Visualization
 
-The timer durations are configured as follows:
+A graphical traffic intersection was developed using CODESYS Visualization.
 
-- 10 seconds for green signal phases.
-- 3 seconds for yellow signal phases.
-- 1 second for red clearance phases.
+The interface includes:
 
-### 3. Traffic Signal Output Logic
-Controls the red, yellow and green indicators for all four traffic directions using internal sequence signals.
+- Four-way road intersection layout.
+- Traffic signal indicators for all four directions.
+- Start button.
+- Stop button.
+- Reset button.
+- Visual indication of traffic signal states.
 
-### 4. Interlocking and Red Signal Logic
-Uses contact-based logic to coordinate traffic signal outputs and provide red signal conditions when the corresponding direction is not permitted to proceed.
+## Project Screenshots
 
-### 5. Reset Control
-Provides reset functionality for restarting the traffic signal sequence.
+### 1. PLC Ladder Logic
 
-## Graphical Visualization
+![PLC Ladder Logic](https://github.com/barathvaj-kv/Traffic-Light-Control/blob/377d3f7796f27b56b464e736076f3b534d569d37/Ladder%20logic/ladder%20logic.jpg)
 
-The CODESYS Visualization provides a graphical representation of a four-way road intersection.
+### 2. HMI Visualization
 
-It displays the traffic signals and provides operator controls for starting, stopping and resetting the system.
+![Traffic Light HMI]([images/traffic-light-hmi.png](https://github.com/barathvaj-kv/Traffic-Light-Control/blob/377d3f7796f27b56b464e736076f3b534d569d37/Visualization/Traffic%20signal%20visualization.png))
 
-### Four-Way Traffic Junction
+## Learning Outcomes
 
-![Four-Way Traffic Junction](images/traffic-junction.webp)
+Through this project, I gained practical experience in:
 
-## Ladder Logic Screenshot
-
-![Ladder Logic]()
-
-
-
-## Key Features
-
-- Four-way traffic signal automation.
-- 29-network Ladder Diagram implementation.
-- 12 cascaded TON timers.
-- Automatic sequential operation.
-- Start, stop and reset controls.
-- Traffic signal interlocking logic.
-- Individual red, yellow and green signal control.
-- Graphical traffic junction visualization.
-- PLC simulation using CODESYS V3.5.
-
-## Applications
-
-- Traffic signal automation.
-- PLC programming and training.
-- Industrial automation.
-- Sequential control systems.
-- Automation engineering projects.
+- PLC programming using Ladder Diagram.
+- Implementing sequential control systems.
+- Working with TON timer function blocks.
+- Developing interlocking logic.
+- Configuring CODESYS runtime and simulation.
+- Designing HMI visualization interfaces.
+- Understanding industrial automation control concepts.
 
 ## Future Improvements
 
-- Vehicle detection using sensors.
-- Adaptive traffic signal timing.
-- Pedestrian crossing control.
-- Emergency vehicle priority.
-- HMI-based monitoring and control.
-- Real-time traffic density monitoring.
+- Implement pedestrian crossing functionality.
+- Add vehicle detection using simulated sensors.
+- Implement emergency vehicle priority.
+- Introduce adjustable signal timing through HMI.
+- Add fault monitoring and diagnostic indicators.
 
-## Project Files
 
-The repository includes the CODESYS project file, ladder logic screenshots and graphical visualization for reference.
-
-## Author
-
-Developed as a practical PLC programming and industrial automation project using CODESYS V3.5.
-
-**Technologies:** CODESYS V3.5 | PLC | Ladder Diagram | TON Timers | Sequential Control | Industrial Automation
+**Tools:** CODESYS V3.5 | Ladder Diagram | PLC Simulation | HMI Visualization
